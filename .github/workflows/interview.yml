@@ -1,0 +1,23 @@
+name: Xcode Interview Environment
+on: [workflow_dispatch]  # Manual trigger via GitHub UI
+
+jobs:
+  setup:
+    runs-on: macos-15  # Sequoia with Xcode 16 pre-installed
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: List Xcode version
+        run: xcode-select --print-path && swift --version
+
+      - name: Install additional tools (if needed)
+        run: |
+          brew install --cask some-tool  # e.g., for extras like Fastlane
+
+      - name: Run interactive shell (for manual commands)
+        run: |
+          echo "Environment ready! Run your commands here."
+          # Add interview tasks, e.g., swift run hello.swift
+          # Or build: xcodebuild -project MyApp.xcodeproj
+          sleep 3600  # Keep job alive for 1 hour (adjust as needed)
